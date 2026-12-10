@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AVP Study Control</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 24px; max-width: 900px; }
+  h2 { margin: 0 0 12px; }
+  #status { font-size: 16px; margin-bottom: 16px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #bbb; margin: 0 4px 0 12px; }
+  .on { background: #2a9d4b; }
+  fieldset { border: 1px solid #ddd; border-radius: 6px; margin-bottom: 12px; }
+  button { margin: 4px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+  select { padding: 6px; }
+  #log { font: 12px ui-monospace, monospace; white-space: pre; height: 320px; overflow: auto;
+         background: #f5f5f5; padding: 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h2>AVP Study Control</h2>
+<div id="status">
+  relay <span class="dot" id="d-relay"></span>
+  host <span class="dot" id="d-host"></span>
+  guest <span class="dot" id="d-guest"></span>
+</div>
+
+<fieldset>
+  <legend>Target</legend>
+  <select id="target">
+    <option value="all">Both headsets</option>
+    <option value="host">Host only</option>
+    <option value="guest">Guest only</option>
+  </select>
+</fieldset>
+
+<fieldset>
+  <legend>Session</legend>
+  <button onclick="cmd('enterImmersive')">Enter immersive</button>
+  <button onclick="cmd('exitImmersive')">Exit immersive</button>
+  <button onclick="cmd('reset')">Reset</button>
+</fieldset>
+
+<fieldset>
+  <legend>Study sections (host → SharePlay brings guest)</legend>
+  <button onclick="cmd('startTask','jigsaw','host')">Jigsaw — seats A / B</button>
+  <button onclick="cmd('startTask','sudoku','host')">Sudoku — seats C / D</button>
+</fieldset>
+
+<fieldset>
+  <legend>Teleport override (debug — uses Target dropdown)</legend>
+  <button onclick="cmd('teleport','a')">A</button>
+  <button onclick="cmd('teleport','b')">B</button>
+  <button onclick="cmd('teleport','c')">C</button>
+  <button onclick="cmd('teleport','d')">D</button>
+</fieldset>
+
+<div id="log"></div>
+
+<script>
+  const online = { host: false, guest: false };
+  let ws;
+
+  function setDot(id, on) { document.getElementById(id).classList.toggle('on', on); }
+  function line(s) {
+    const el = document.getElementById('log');
+    el.textContent += s + '\n';
+    el.scrollTop = el.scrollHeight;
+  }
+
+  function connect() {
+    ws = new WebSocket(location.origin.replace(/^http/, 'ws'));
+    ws.onopen = () => { setDot('d-relay', true); ws.send(JSON.stringify({ type: 'hello', role: 'dashboard' })); };
+    ws.onclose = () => { setDot('d-relay', false); setTimeout(connect, 1000); };
+    ws.onmessage = (e) => {
+      const m = JSON.parse(e.data);
+      if (m.type === 'hello' && m.role in online) online[m.role] = true;
+      if (m.type === 'bye'   && m.role in online) online[m.role] = false;
+      setDot('d-host', online.host);
+      setDot('d-guest', online.guest);
+      const t = new Date(m.serverTs || Date.now()).toLocaleTimeString();
+      line(`${t}  ${m.type.padEnd(6)} ${m.role || ''}  ${m.cmd || m.name || ''} ${m.arg || ''} ${m.ok === false ? 'FAILED' : ''}`);
+    };
+  }
+
+  function cmd(c, arg) {
+    if (!ws || ws.readyState !== WebSocket.OPEN) return line('!! relay not connected');
+    const target = document.getElementById('target').value;
+    const msg = { type: 'command', id: crypto.randomUUID(), cmd: c, arg, target, ts: Date.now() };
+    ws.send(JSON.stringify(msg));
+    line(`${new Date().toLocaleTimeString()}  sent   → ${target}  ${c} ${arg || ''}`);
+  }
+
+  connect();
+</script>
+</body>
+</html>

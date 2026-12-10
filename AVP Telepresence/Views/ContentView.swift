@@ -14,6 +14,8 @@ struct ContentView: View {
     @State private var orbitAngle: Double = 0
     
     @State private var groupStateObserver = GroupStateObserver()
+    
+    @State private var showExperimenterSetup = false
 
     @Environment(\.openWindow) var openWindow
     @Environment(\.openImmersiveSpace) var openImmersiveSpace
@@ -24,18 +26,15 @@ struct ContentView: View {
     private var isImmersed: Bool { appModel.immersiveSpaceState == .open }
 
     var body: some View {
-        @Bindable var model = appModel
-        Picker("Role", selection: $model.studyRole) {
-            Text("Host").tag(StudyRole.host)
-            Text("Guest").tag(StudyRole.guest)
-        }
-        .pickerStyle(.segmented)
-        
         ZStack {
             backgroundGlow
             mainContent
         }
         .frame(width: 440, height: 580)
+        .sheet(isPresented: $showExperimenterSetup) {
+            ExperimenterSetup()
+                .frame(width: 460, height: 580)
+        }
         .onChange(of: sessionManager.shouldBeImmersed) { _, want in
             Task { @MainActor in
                 switch (want, appModel.immersiveSpaceState) {
@@ -80,6 +79,9 @@ struct ContentView: View {
     private var mainContent: some View {
         VStack(spacing: 32) {
             titleBlock
+                .onLongPressGesture(minimumDuration: 2) {
+                    showExperimenterSetup = true
+                }
             divider
             actionButtons
             statusBadge

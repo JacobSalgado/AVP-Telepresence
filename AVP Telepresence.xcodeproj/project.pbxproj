@@ -8,6 +8,31 @@
 
 /* Begin PBXBuildFile section */
 		C49AE34E2F2986E8007E35C1 /* RealityKitContent in Frameworks */ = {isa = PBXBuildFile; productRef = C49AE34D2F2986E8007E35C1 /* RealityKitContent */; };
+		C4A0EFBB30CA332B00E39628 /* ControlCommandRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A0EFB730CA332B00E39628 /* ControlCommandRouter.swift */; };
+		C4A0EFBC30CA332B00E39628 /* ControlChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4A0EFB630CA332B00E39628 /* ControlChannel.swift */; };
+		C4A0EFBD30CA332B00E39628 /* event-target.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9B30CA332B00E39628 /* event-target.js */; };
+		C4A0EFBE30CA332B00E39628 /* package.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFAA30CA332B00E39628 /* package.json */; };
+		C4A0EFBF30CA332B00E39628 /* permessage-deflate.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9E30CA332B00E39628 /* permessage-deflate.js */; };
+		C4A0EFC030CA332B00E39628 /* stream.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA130CA332B00E39628 /* stream.js */; };
+		C4A0EFC130CA332B00E39628 /* dashboard.html in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFB030CA332B00E39628 /* dashboard.html */; };
+		C4A0EFC230CA332B00E39628 /* server.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFB330CA332B00E39628 /* server.js */; };
+		C4A0EFC330CA332B00E39628 /* websocket-server.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA530CA332B00E39628 /* websocket-server.js */; };
+		C4A0EFC430CA332B00E39628 /* extension.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9C30CA332B00E39628 /* extension.js */; };
+		C4A0EFC630CA332B00E39628 /* websocket.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA430CA332B00E39628 /* websocket.js */; };
+		C4A0EFC730CA332B00E39628 /* sender.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA030CA332B00E39628 /* sender.js */; };
+		C4A0EFC830CA332B00E39628 /* limiter.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9D30CA332B00E39628 /* limiter.js */; };
+		C4A0EFC930CA332B00E39628 /* session-1796715466679.jsonl in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFB430CA332B00E39628 /* session-1796715466679.jsonl */; };
+		C4A0EFCA30CA332B00E39628 /* index.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA830CA332B00E39628 /* index.js */; };
+		C4A0EFCB30CA332B00E39628 /* constants.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9A30CA332B00E39628 /* constants.js */; };
+		C4A0EFCC30CA332B00E39628 /* buffer-util.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9930CA332B00E39628 /* buffer-util.js */; };
+		C4A0EFCD30CA332B00E39628 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFAB30CA332B00E39628 /* README.md */; };
+		C4A0EFCE30CA332B00E39628 /* wrapper.mjs in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFAC30CA332B00E39628 /* wrapper.mjs */; };
+		C4A0EFCF30CA332B00E39628 /* browser.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA730CA332B00E39628 /* browser.js */; };
+		C4A0EFD030CA332B00E39628 /* .package-lock.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFAE30CA332B00E39628 /* .package-lock.json */; };
+		C4A0EFD130CA332B00E39628 /* receiver.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EF9F30CA332B00E39628 /* receiver.js */; };
+		C4A0EFD230CA332B00E39628 /* subprotocol.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA230CA332B00E39628 /* subprotocol.js */; };
+		C4A0EFD330CA332B00E39628 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA930CA332B00E39628 /* LICENSE */; };
+		C4A0EFD430CA332B00E39628 /* validation.js in Resources */ = {isa = PBXBuildFile; fileRef = C4A0EFA330CA332B00E39628 /* validation.js */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -24,6 +49,36 @@
 		C49AE3482F2986E8007E35C1 /* AVP Telepresence.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "AVP Telepresence.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C49AE34C2F2986E8007E35C1 /* RealityKitContent */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = RealityKitContent; sourceTree = "<group>"; };
 		C49AE3602F2986E9007E35C1 /* AVP TelepresenceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "AVP TelepresenceTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4A0EF9930CA332B00E39628 /* buffer-util.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "buffer-util.js"; sourceTree = "<group>"; };
+		C4A0EF9A30CA332B00E39628 /* constants.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = constants.js; sourceTree = "<group>"; };
+		C4A0EF9B30CA332B00E39628 /* event-target.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "event-target.js"; sourceTree = "<group>"; };
+		C4A0EF9C30CA332B00E39628 /* extension.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = extension.js; sourceTree = "<group>"; };
+		C4A0EF9D30CA332B00E39628 /* limiter.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = limiter.js; sourceTree = "<group>"; };
+		C4A0EF9E30CA332B00E39628 /* permessage-deflate.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "permessage-deflate.js"; sourceTree = "<group>"; };
+		C4A0EF9F30CA332B00E39628 /* receiver.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = receiver.js; sourceTree = "<group>"; };
+		C4A0EFA030CA332B00E39628 /* sender.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = sender.js; sourceTree = "<group>"; };
+		C4A0EFA130CA332B00E39628 /* stream.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = stream.js; sourceTree = "<group>"; };
+		C4A0EFA230CA332B00E39628 /* subprotocol.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = subprotocol.js; sourceTree = "<group>"; };
+		C4A0EFA330CA332B00E39628 /* validation.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = validation.js; sourceTree = "<group>"; };
+		C4A0EFA430CA332B00E39628 /* websocket.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = websocket.js; sourceTree = "<group>"; };
+		C4A0EFA530CA332B00E39628 /* websocket-server.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "websocket-server.js"; sourceTree = "<group>"; };
+		C4A0EFA730CA332B00E39628 /* browser.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = browser.js; sourceTree = "<group>"; };
+		C4A0EFA830CA332B00E39628 /* index.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = index.js; sourceTree = "<group>"; };
+		C4A0EFA930CA332B00E39628 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		C4A0EFAA30CA332B00E39628 /* package.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = package.json; sourceTree = "<group>"; };
+		C4A0EFAB30CA332B00E39628 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		C4A0EFAC30CA332B00E39628 /* wrapper.mjs */ = {isa = PBXFileReference; lastKnownFileType = text; path = wrapper.mjs; sourceTree = "<group>"; };
+		C4A0EFAE30CA332B00E39628 /* .package-lock.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ".package-lock.json"; sourceTree = "<group>"; };
+		C4A0EFB030CA332B00E39628 /* dashboard.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = dashboard.html; sourceTree = "<group>"; };
+		C4A0EFB130CA332B00E39628 /* package.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = package.json; sourceTree = "<group>"; };
+		C4A0EFB230CA332B00E39628 /* package-lock.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "package-lock.json"; sourceTree = "<group>"; };
+		C4A0EFB330CA332B00E39628 /* server.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = server.js; sourceTree = "<group>"; };
+		C4A0EFB430CA332B00E39628 /* session-1796715466679.jsonl */ = {isa = PBXFileReference; lastKnownFileType = text; path = "session-1796715466679.jsonl"; sourceTree = "<group>"; };
+		C4A0EFB630CA332B00E39628 /* ControlChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlChannel.swift; sourceTree = "<group>"; };
+		C4A0EFB730CA332B00E39628 /* ControlCommandRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlCommandRouter.swift; sourceTree = "<group>"; };
+		C4A0EFB930CA332B00E39628 /* package-lock.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "package-lock.json"; sourceTree = "<group>"; };
+		C4A0EFD730CA333A00E39628 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		C4A0EFD930CA334100E39628 /* package-lock.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "package-lock.json"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -78,6 +133,9 @@
 				C49AE34B2F2986E8007E35C1 /* Packages */,
 				C49AE3632F2986E9007E35C1 /* AVP TelepresenceTests */,
 				C49AE3492F2986E8007E35C1 /* Products */,
+				C4A0EFBA30CA332B00E39628 /* control-channel */,
+				C4A0EFD730CA333A00E39628 /* README.md */,
+				C4A0EFD930CA334100E39628 /* package-lock.json */,
 			);
 			sourceTree = "<group>";
 		};
@@ -96,6 +154,81 @@
 				C49AE34C2F2986E8007E35C1 /* RealityKitContent */,
 			);
 			path = Packages;
+			sourceTree = "<group>";
+		};
+		C4A0EFA630CA332B00E39628 /* lib */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EF9930CA332B00E39628 /* buffer-util.js */,
+				C4A0EF9A30CA332B00E39628 /* constants.js */,
+				C4A0EF9B30CA332B00E39628 /* event-target.js */,
+				C4A0EF9C30CA332B00E39628 /* extension.js */,
+				C4A0EF9D30CA332B00E39628 /* limiter.js */,
+				C4A0EF9E30CA332B00E39628 /* permessage-deflate.js */,
+				C4A0EF9F30CA332B00E39628 /* receiver.js */,
+				C4A0EFA030CA332B00E39628 /* sender.js */,
+				C4A0EFA130CA332B00E39628 /* stream.js */,
+				C4A0EFA230CA332B00E39628 /* subprotocol.js */,
+				C4A0EFA330CA332B00E39628 /* validation.js */,
+				C4A0EFA430CA332B00E39628 /* websocket.js */,
+				C4A0EFA530CA332B00E39628 /* websocket-server.js */,
+			);
+			path = lib;
+			sourceTree = "<group>";
+		};
+		C4A0EFAD30CA332B00E39628 /* ws */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EFA630CA332B00E39628 /* lib */,
+				C4A0EFA730CA332B00E39628 /* browser.js */,
+				C4A0EFA830CA332B00E39628 /* index.js */,
+				C4A0EFA930CA332B00E39628 /* LICENSE */,
+				C4A0EFAA30CA332B00E39628 /* package.json */,
+				C4A0EFAB30CA332B00E39628 /* README.md */,
+				C4A0EFAC30CA332B00E39628 /* wrapper.mjs */,
+			);
+			path = ws;
+			sourceTree = "<group>";
+		};
+		C4A0EFAF30CA332B00E39628 /* node_modules */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EFAD30CA332B00E39628 /* ws */,
+				C4A0EFAE30CA332B00E39628 /* .package-lock.json */,
+			);
+			path = node_modules;
+			sourceTree = "<group>";
+		};
+		C4A0EFB530CA332B00E39628 /* relay */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EFAF30CA332B00E39628 /* node_modules */,
+				C4A0EFB030CA332B00E39628 /* dashboard.html */,
+				C4A0EFB130CA332B00E39628 /* package.json */,
+				C4A0EFB230CA332B00E39628 /* package-lock.json */,
+				C4A0EFB330CA332B00E39628 /* server.js */,
+				C4A0EFB430CA332B00E39628 /* session-1796715466679.jsonl */,
+			);
+			path = relay;
+			sourceTree = "<group>";
+		};
+		C4A0EFB830CA332B00E39628 /* visionOS */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EFB630CA332B00E39628 /* ControlChannel.swift */,
+				C4A0EFB730CA332B00E39628 /* ControlCommandRouter.swift */,
+			);
+			path = visionOS;
+			sourceTree = "<group>";
+		};
+		C4A0EFBA30CA332B00E39628 /* control-channel */ = {
+			isa = PBXGroup;
+			children = (
+				C4A0EFB530CA332B00E39628 /* relay */,
+				C4A0EFB830CA332B00E39628 /* visionOS */,
+				C4A0EFB930CA332B00E39628 /* package-lock.json */,
+			);
+			path = "control-channel";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -191,6 +324,29 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A0EFBD30CA332B00E39628 /* event-target.js in Resources */,
+				C4A0EFBE30CA332B00E39628 /* package.json in Resources */,
+				C4A0EFBF30CA332B00E39628 /* permessage-deflate.js in Resources */,
+				C4A0EFC030CA332B00E39628 /* stream.js in Resources */,
+				C4A0EFC130CA332B00E39628 /* dashboard.html in Resources */,
+				C4A0EFC230CA332B00E39628 /* server.js in Resources */,
+				C4A0EFC330CA332B00E39628 /* websocket-server.js in Resources */,
+				C4A0EFC430CA332B00E39628 /* extension.js in Resources */,
+				C4A0EFC630CA332B00E39628 /* websocket.js in Resources */,
+				C4A0EFC730CA332B00E39628 /* sender.js in Resources */,
+				C4A0EFC830CA332B00E39628 /* limiter.js in Resources */,
+				C4A0EFC930CA332B00E39628 /* session-1796715466679.jsonl in Resources */,
+				C4A0EFCA30CA332B00E39628 /* index.js in Resources */,
+				C4A0EFCB30CA332B00E39628 /* constants.js in Resources */,
+				C4A0EFCC30CA332B00E39628 /* buffer-util.js in Resources */,
+				C4A0EFCD30CA332B00E39628 /* README.md in Resources */,
+				C4A0EFCE30CA332B00E39628 /* wrapper.mjs in Resources */,
+				C4A0EFCF30CA332B00E39628 /* browser.js in Resources */,
+				C4A0EFD030CA332B00E39628 /* .package-lock.json in Resources */,
+				C4A0EFD130CA332B00E39628 /* receiver.js in Resources */,
+				C4A0EFD230CA332B00E39628 /* subprotocol.js in Resources */,
+				C4A0EFD330CA332B00E39628 /* LICENSE in Resources */,
+				C4A0EFD430CA332B00E39628 /* validation.js in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -208,6 +364,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4A0EFBB30CA332B00E39628 /* ControlCommandRouter.swift in Sources */,
+				C4A0EFBC30CA332B00E39628 /* ControlChannel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

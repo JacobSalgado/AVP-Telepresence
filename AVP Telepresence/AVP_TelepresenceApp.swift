@@ -13,13 +13,23 @@ struct AVP_TelepresenceApp: App {
 
     @State private var appModel = AppModel()
     @State private var sessionManager = SessionManager()
+    @State private var control = ControlChannel(
+        url: URL(string: UserDefaults.standard.string(forKey: "controlURL") ?? "ws://localhost:8080")!,
+        role: UserDefaults.standard.string(forKey: "controlRole") ?? "host"
+    )
 
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .controlCommandRouter() // must come BEFORE .environment
                 .environment(appModel)
                 .environment(sessionManager)
+                .environment(control)
                 .background(.black.opacity(0.1))
+                .task {
+                    appModel.studyRole = (control.role == "guest") ? .guest : .host
+                    control.connect()    // connect local dashboard to initialization of app
+                }
                 .task {
                     // loop catches sessions initiated by either user
                     for await session in CollabActivity.sessions() {
@@ -46,6 +56,7 @@ struct AVP_TelepresenceApp: App {
             }
             .environment(appModel)
             .environment(sessionManager)
+            .environment(control) // each scene needs its own injection
             .onAppear {
                 appModel.immersiveSpaceState = .open
                 }

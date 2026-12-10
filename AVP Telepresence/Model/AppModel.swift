@@ -89,6 +89,10 @@ class AppModel {
     
     var ghostTable = false
     
+    var currentViewpointID = "a" // which viewpoint the calibration panel edits
+    var requestedViewpointID: String? // experimenter teleport override;
+    
+    
     func saveCalibration() {
         if let data = try? JSONEncoder().encode(calibration) {
             UserDefaults.standard.set(data, forKey: key)
@@ -122,8 +126,6 @@ class AppModel {
         do {try await arSession.run([worldTracking])}
         catch {print("ARKit failed to start: \(error)")}
     }
-    
-    var currentViewpointID = "a" // which viewpoint the calibration panel edits
     
     func pose(forID id: String) -> ViewpointPose {
         if let p = calibration.poses[id] { return p }

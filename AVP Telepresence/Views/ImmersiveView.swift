@@ -31,6 +31,7 @@ struct ImmersiveView: View {
     
     @Environment(AppModel.self) private var appModel
     @Environment(SessionManager.self) private var sessionManager
+    @Environment(ControlChannel.self) private var control
     
     // Puzzle data
     @StateObject private var puzzleViewModel = PuzzleViewModel()
@@ -343,6 +344,14 @@ struct ImmersiveView: View {
             guard let vp = Viewpoint.all.first(where: { $0.id == appModel.mySeat }) else { return }
             Task { await travel(to: vp)}
         }
+        .onChange(of: appModel.requestedViewpointID) { _, id in
+            guard let id, let vp = Viewpoint.all.first(where: { $0.id == id }) else { return }
+            appModel.requestedViewpointID = nil          // consume, so the same id can be requested again
+            Task { await travel(to: vp) }
+        }
+        .onChange(of: puzzleViewModel.isSolved) { _, solved in
+            if solved { control.event("puzzleSolved", "jigsaw") }
+        }
         .onAppear {appModel.immersiveSpaceState = .open}
         .onDisappear {
             appModel.immersiveSpaceState = .closed
@@ -595,7 +604,7 @@ struct ImmersiveView: View {
     
     private func advanceToSudoku() {
         guard appModel.section == .jigsaw else { return }
-        print("🧩 puzzle solved → advancing at \(Date())")   // study log
+        control.event("advanceSection", "sudoku")
         appModel.section = .sudoku
         sessionManager.send(.advanceSection(StudySection.sudoku.rawValue))
     }
@@ -662,4 +671,5 @@ final class PuzzleInteractionState {
     ImmersiveView()
         .environment(AppModel())
         .environment(SessionManager())
+        .environment(ControlChannel(url: URL(string: "ws://localhost:8080")!, role: "host"))
 }

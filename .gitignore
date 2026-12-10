@@ -16,3 +16,7 @@ DerivedData/
 
 # macOS
 .DS_Store
+
+# study control
+control-channel/relay/node_modules/
+control-channel/relay/session-*.jsonl
