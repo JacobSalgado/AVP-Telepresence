@@ -58,7 +58,7 @@ struct ExperimenterSetup: View {
 
 #Preview {
     ExperimenterSetup()
-        .environment(ControlChannel(url: URL(string: "ws://localhost:8080")!, role: "host"))
+        .environment(ControlChannel(url: URL(string: "wss://foam-aus-corps-cal.trycloudflare.com/")!, role: "host"))
         .environment(AppModel())
 
 }
